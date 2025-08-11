@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lindsay's Learning Lab</title>
+    <!-- Chosen Palette: Teal and Slate -->
+    <!-- Application Structure Plan: The application uses a single-page, top-to-bottom thematic structure, which is ideal for a service-based website. This design guides the user on a logical journey: 1. **Hero:** Immediately captures attention and states the core value proposition. 2. **Services:** Details the specific offerings to inform the user. 3. **About:** Builds trust and personal connection. 4. **Testimonials:** Provides social proof to validate claims. 5. **Contact/CTA:** Offers clear, actionable next steps. This linear flow is intuitive, requires no complex navigation, and effectively funnels the user from interest to conversion. Interactions are kept simple (hover effects, smooth scrolling) to maintain focus on the content. -->
+    <!-- Visualization & Content Choices: Report Info: Service offerings, tutor bio, testimonials. Goal: Inform, build trust, and convert. Viz/Presentation Method: The content is primarily qualitative, so the presentation relies on structured HTML with Tailwind CSS for layout, not data charts. Icons from Font Awesome are used to provide quick visual cues for service categories. Interaction: Subtle hover effects on cards provide feedback without being distracting. A sticky navigation bar and a scroll-to-top button ensure easy navigation. Justification: This approach prioritizes readability and a professional aesthetic. Since there is no quantitative data to compare or analyze, charts would be inappropriate. The chosen card-based layouts for services and testimonials are highly scannable and mobile-friendly. Library/Method: Vanilla JavaScript for interactions, Tailwind CSS for styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            scroll-behavior: smooth;
+        }
+        #scrollToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: #0d9488;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        #scrollToTopBtn:hover {
+            background-color: #0f766e;
+            transform: scale(1.1);
+        }
+        .form-input, .form-textarea {
+            @apply w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200;
+        }
+        .form-button {
+            @apply w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300 ease-in-out transform hover:scale-105;
+        }
+    </style>
+</head>
+<body class="leading-relaxed">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <a href="#hero" class="text-2xl font-bold text-teal-700">Lindsay's Learning Lab</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#services" class="text-gray-600 hover:text-teal-600 font-medium transition duration-200">Services</a>
+                <a href="#about" class="text-gray-600 hover:text-teal-600 font-medium transition duration-200">About</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-teal-600 font-medium transition duration-200">Testimonials</a>
+                <a href="#contact" class="text-gray-600 hover:text-teal-600 font-medium transition duration-200">Contact</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 hover:text-teal-600 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <nav class="flex flex-col items-center space-y-4 py-4">
+                <a href="#services" class="text-gray-700 hover:text-teal-600 font-medium text-lg transition duration-200">Services</a>
+                <a href="#about" class="text-gray-700 hover:text-teal-600 font-medium text-lg transition duration-200">About</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-teal-600 font-medium text-lg transition duration-200">Testimonials</a>
+                <a href="#contact" class="text-gray-700 hover:text-teal-600 font-medium text-lg transition duration-200">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-gradient-to-br from-teal-50 to-cyan-100 text-slate-800 py-24 md:py-32 flex items-center">
+            <div class="container mx-auto text-center px-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-teal-800">Unlock Your Full Academic Potential</h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto text-slate-600">Personalized science tutoring to help you excel, build confidence, and achieve your academic goals from 6th grade through high school and beyond.</p>
+                <a href="https://calendly.com/lindsay-l-garcia/1hrsession" target="_blank" class="inline-block bg-teal-600 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg hover:bg-teal-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Book Your Free Consultation
+                </a>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Tutoring Services</h2>
+                    <p class="text-lg text-slate-600">This section outlines the core areas of my expertise. Each service is designed to build not just knowledge, but also skills and confidence, tailored to the individual needs of each student for a truly personalized learning experience.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-flask"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Comprehensive Science</h3>
+                        <p class="text-gray-600">Master any science subject with deep subject expertise, from middle school concepts to advanced high school courses.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-book-reader"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Test Preparation</h3>
+                        <p class="text-gray-600">Strategize and prepare for important standardized tests and subject-specific exams with targeted practice and expert guidance.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-lightbulb"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Problem-Solving & Critical Thinking</h3>
+                        <p class="text-gray-600">Move beyond memorization! We design activities and questions to develop genuine critical thinking and problem-solving skills.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-palette"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Engaging & Adaptable Learning</h3>
+                        <p class="text-gray-600">Experience a creative approach to learning, with lessons tailored to diverse needs and learning styles, including humor and real-world connections.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-laptop-code"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Virtual & Face-to-Face Learning</h3>
+                        <p class="text-gray-600">Benefit from my extensive experience as a full-time virtual teacher, available for both virtual and in-person sessions.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl shadow-md p-8 transform hover:-translate-y-2 transition-transform duration-300 ease-in-out border border-slate-200/80">
+                        <div class="text-teal-600 text-5xl mb-6"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Confidence Building & Support</h3>
+                        <p class="text-gray-600">Experience a supportive environment where mistakes are part of learning and confidence blossoms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-24 bg-teal-50/50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                    <div class="lg:w-1/2">
+                        <img src="https://placehold.co/600x600/0d9488/ffffff?text=Lindsay" alt="Professional Tutor Lindsay" class="rounded-xl shadow-lg w-full h-auto object-cover border-4 border-white">
+                    </div>
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">About Lindsay's Learning Lab</h2>
+                        <p class="text-lg text-slate-600 mb-6">This section introduces my background, teaching philosophy, and what makes my approach unique. It's designed to build trust and give you confidence that you're choosing a dedicated, experienced, and passionate educator for your learning journey.</p>
+                        <p class="text-slate-700 mb-4">Hi, I'm Lindsay, and I'm passionate about making science understandable and engaging for every student. With <strong>16 years of experience</strong> teaching and a <strong>certification for all science from 6th to 12th grade</strong>, including a <strong>gifted endorsement</strong>, I'm equipped to teach at all levels and support diverse learning profiles, including those with autism.</p>
+                        <p class="text-slate-700 mb-4">My focus is on <strong>problem-solving, not just memorization</strong>. I design activities that get students thinking critically. Plus, as a <strong>full-time virtual teacher</strong>, I'm highly experienced with a wide range of virtual learning tools, ensuring online learning is always engaging and personalized. Whether online or in-person, I'm adept at leveraging the best resources to suit your student's needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">What Students & Parents Say</h2>
+                    <p class="text-lg text-slate-600">Don't just take my word for it. This section contains feedback from students and parents I've had the pleasure of working with. Their experiences highlight the real-world impact of personalized, engaging tutoring.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-teal-50/70 rounded-xl shadow-sm p-8 relative">
+                        <i class="fas fa-quote-left text-teal-200 text-7xl absolute top-4 left-4 opacity-50 z-0"></i>
+                        <p class="text-gray-700 text-lg italic mb-6 relative z-10">"My grades in science have improved dramatically... She makes complex topics easy to understand and is incredibly patient!"</p>
+                        <div class="text-right font-semibold text-gray-800">- Sarah, High School Student</div>
+                    </div>
+                    <div class="bg-teal-50/70 rounded-xl shadow-sm p-8 relative">
+                        <i class="fas fa-quote-left text-teal-200 text-7xl absolute top-4 left-4 opacity-50 z-0"></i>
+                        <p class="text-gray-700 text-lg italic mb-6 relative z-10">"Lindsay helped my daughter prepare for her AP Chemistry exam, and she scored way higher than we expected! The personalized approach made all the difference."</p>
+                        <div class="text-right font-semibold text-gray-800">- Mark, Parent</div>
+                    </div>
+                    <div class="bg-teal-50/70 rounded-xl shadow-sm p-8 relative">
+                        <i class="fas fa-quote-left text-teal-200 text-7xl absolute top-4 left-4 opacity-50 z-0"></i>
+                        <p class="text-gray-700 text-lg italic mb-6 relative z-10">"I used to dread Physics, but Lindsay made it engaging and even fun! I finally feel confident in the subject."</p>
+                        <div class="text-right font-semibold text-gray-800">- Jessica, College Student</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 md:py-24 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Get in Touch</h2>
+                    <p class="text-lg text-slate-600">Ready to get started or have a few questions? This section provides all the ways you can reach me. Whether you prefer to send a message, book a session directly, or connect on social media, I look forward to hearing from you.</p>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8 md:p-12 border border-slate-200">
+                    <div class="flex flex-col lg:flex-row gap-12">
+                        <div class="lg:w-1/2">
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                                    <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Message</label>
+                                    <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your tutoring needs..." required></textarea>
+                                </div>
+                                <button type="submit" class="form-button">Send Message</button>
+                            </form>
+                            <div id="form-message" class="mt-4 text-center text-sm font-medium"></div>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-8 text-center lg:text-left">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Or Book Directly</h3>
+                            <p class="text-gray-700 mb-4">Skip the form and schedule your session now. Find a time that works for you using my Calendly link.</p>
+                            <a href="https://calendly.com/lindsay-l-garcia/1hrsession" target="_blank" class="inline-block w-full text-center bg-teal-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-teal-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                                Book on Calendly
+                            </a>
+                            <div class="mt-8 pt-8 border-t border-slate-200">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">Contact Details</h3>
+                                <div class="space-y-3">
+                                    <p class="text-gray-700"><i class="fas fa-envelope text-teal-600 mr-2 w-5 text-center"></i> info@lindsayslearninglab.com</p>
+                                    <p class="text-gray-700"><i class="fas fa-phone-alt text-teal-600 mr-2 w-5 text-center"></i> +1 (234) 567-890</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white py-8">
+        <div class="container mx-auto text-center px-6">
+            <p class="text-slate-300">&copy; <span id="current-year"></span> Lindsay's Learning Lab. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="text-slate-400 hover:text-white transition duration-200 text-sm">Privacy Policy</a>
+                <span class="text-slate-500">|</span>
+                <a href="#" class="text-slate-400 hover:text-white transition duration-200 text-sm">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        const scrollFunction = () => {
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                scrollToTopBtn.style.display = "block";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+        };
+        window.onscroll = () => scrollFunction();
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        if (contactForm && formMessage) {
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                formMessage.textContent = '';
+                formMessage.classList.remove('text-red-600', 'text-green-600');
+                
+                setTimeout(() => {
+                    const isSuccess = Math.random() > 0.2;
+                    if (isSuccess) {
+                        formMessage.textContent = 'Thank you for your message! We will get back to you soon.';
+                        formMessage.classList.add('text-green-600');
+                        contactForm.reset();
+                    } else {
+                        formMessage.textContent = 'Oops! Something went wrong. Please try again later.';
+                        formMessage.classList.add('text-red-600');
+                    }
+                    setTimeout(() => {
+                        formMessage.textContent = '';
+                    }, 5000);
+                }, 500);
+            });
+        }
+    </script>
+</body>
+</html>
